@@ -1,0 +1,178 @@
+market_id,market,countryiso3,admin1,admin2,latitude,longitude
+763,Balaka Boma,MWI,Southern Region,Balaka,-14.99,34.96
+764,Bangula,MWI,Southern Region,Nsanje,-16.57,35.12
+765,Bembeke turn off,MWI,Central Region,Dedza,-14.4,34.39
+766,Bowe,MWI,Central Region,Dowa,-13.3,33.72
+767,Bvumbwe,MWI,Southern Region,Blantyre City,-15.93,35.08
+768,Chatoloma,MWI,Central Region,Kasungu,-13.32,33.48
+769,Chikhwawa,MWI,Southern Region,Nsanje,-16.77,35.28
+770,Chilumba,MWI,Northern Region,Mzimba,-11.1,33.68
+771,Chimbiya,MWI,Central Region,Ntcheu,-15.08,34.58
+772,Chintheche,MWI,Northern Region,Nkhata Bay,-11.83,34.17
+773,Chiradzulu Boma,MWI,Southern Region,Chiradzulu,-15.71,35.18
+774,Chitipa Boma,MWI,Northern Region,Chitipa,-9.72,33.27
+775,Dwangwa,MWI,Central Region,Nkhotakota,-12.57,34.15
+776,Embangweni,MWI,Northern Region,Mzimba,-12.17,33.47
+777,Hewe,MWI,Northern Region,Mzimba,-11.2,33.47
+778,Jali,MWI,Southern Region,Zomba,-15.5,35.47
+779,Karonga Boma,MWI,Northern Region,Karonga,-9.93,33.93
+780,Kasungu Boma,MWI,Central Region,Kasungu,-13.03,33.48
+781,Limbe,MWI,Southern Region,Blantyre City,-15.82,35.05
+782,Liwonde,MWI,Southern Region,Machinga,-15.07,35.23
+783,Luchenza,MWI,Southern Region,Thyolo,-16.01,35.31
+784,Lunzu,MWI,Southern Region,Blantyre,-15.65,35.02
+785,Madisi,MWI,Central Region,Dowa,-13.42,33.6
+786,Malomo,MWI,Central Region,Ntchisi,-13.15,33.83
+787,Mangochi Boma,MWI,Southern Region,Mangochi,-14.48,35.26
+788,Mayaka,MWI,Southern Region,Zomba,-15.58,35.37
+789,Mchinji Boma,MWI,Central Region,Mchinji,-13.8,32.9
+790,Misuku,MWI,Northern Region,Chitipa,-9.67,33.52
+791,Mitundu,MWI,Central Region,Lilongwe,-14.25,33.77
+792,Mkanda,MWI,Central Region,Mchinji,-13.52,32.95
+793,Monkey Bay,MWI,Southern Region,Mangochi,-14.09,34.91
+794,Mpamba,MWI,Northern Region,Nkhata Bay,-11.55,34.19
+795,Mponela,MWI,Central Region,Dowa,-13.52,33.72
+796,Mtakataka,MWI,Central Region,Dedza,-14.23,34.52
+797,Muloza,MWI,Southern Region,Mulanje,-16.08,35.73
+798,Mwansambo,MWI,Central Region,Nkhotakota,-13.3,34.12
+799,Mwanza Boma,MWI,Southern Region,Mwanza,-15.6,34.52
+800,Mzimba,MWI,Northern Region,Mzimba,-11.9,33.6
+801,Mzuzu,MWI,Northern Region,Mzimba,-11.45,33.92
+802,Namwera,MWI,Southern Region,Mangochi,-14.36,35.5
+803,Nanjiri,MWI,Central Region,Lilongwe,-14.07,33.84
+804,Nchalo,MWI,Southern Region,Chikwawa,-16.27,34.87
+805,Neno Boma,MWI,Southern Region,Neno,-15.4,34.65
+806,Ngabu,MWI,Southern Region,Nsanje,-16.47,34.87
+807,Nkhamenya,MWI,Central Region,Kasungu,-12.57,33.52
+808,Nkhatabay Boma,MWI,Northern Region,Nkhata Bay,-11.61,34.3
+809,Nkhoma,MWI,Central Region,Kasungu,-12.72,33.4
+810,Nkhotakota Boma,MWI,Central Region,Nkhotakota,-12.92,34.3
+811,Sorgin,MWI,Southern Region,Nsanje,-16.54,35.01
+812,Nsundwe,MWI,Central Region,Ntchisi,-13.38,33.95
+813,Ntaja,MWI,Southern Region,Machinga,-14.87,35.53
+814,Ntcheu Boma,MWI,Central Region,Ntcheu,-14.82,34.63
+815,Ntchisi Boma,MWI,Central Region,Ntchisi,-13.37,33.92
+816,Nthalire,MWI,Northern Region,Chitipa,-10.35,33.65
+817,Phalombe Boma,MWI,Southern Region,Phalombe,-15.81,35.65
+818,Rumphi Boma,MWI,Northern Region,Rumphi,-11.02,33.87
+819,Salima,MWI,Central Region,Salima,-13.78,34.43
+820,Santhe,MWI,Central Region,Lilongwe,-13.93,33.43
+821,Sharpevaley,MWI,Central Region,Ntcheu,-14.62,34.73
+822,Thete,MWI,Central Region,Dedza,-14.3,34.08
+823,Thondwe,MWI,Southern Region,Zomba,-15.49,35.24
+824,Zomba Boma,MWI,Southern Region,Zomba City,-15.39,35.32
+825,Dowa Boma,MWI,Central Region,Dowa,-13.68,33.98
+826,Lizulu,MWI,Central Region,Ntcheu,-14.52,34.47
+827,Lilongwe,MWI,Central Region,Lilongwe City,-13.98,33.78
+828,Jenda,MWI,Northern Region,Mzimba,-12.35,33.55
+829,Kasiya,MWI,Central Region,Kasungu,-12.8,33.72
+830,Migowi,MWI,Southern Region,Phalombe,-15.72,35.68
+831,Nambuma,MWI,Central Region,Dowa,-13.7,33.6
+832,Ntonda,MWI,Central Region,Ntcheu,-14.98,34.75
+833,Tsangano turnoff,MWI,Central Region,Ntcheu,-14.82,34.63
+1710,Chamama,MWI,Central Region,Kasungu,-12.93,33.8
+1835,National Average,MWI,,,,
+1920,Makanjila,MWI,Southern Region,Mangochi,-13.71,35.04
+1921,Mangochi Turn Off,MWI,Southern Region,Machinga,-15.04,35.19
+2111,Area 23,MWI,Central Region,Lilongwe,-14.03,33.49
+2112,Kambilonje,MWI,Central Region,Ntcheu,-15,34.67
+2113,Khuwi,MWI,Central Region,Ntchisi,-13.43,33.83
+2114,Nsikawanjala,MWI,Central Region,Dedza,-14.39,34.34
+2115,Nsungwi,MWI,Central Region,Dowa,-13.53,33.46
+2116,Waliranji,MWI,Central Region,Mchinji,-13.98,33.28
+2117,Kameme,MWI,Northern Region,Chitipa,-9.57,33.09
+2118,Uliwa,MWI,Northern Region,Karonga,-10.45,34.21
+2119,Chikweo,MWI,Southern Region,Machinga,-14.77,35.67
+2120,Chilinga,MWI,Southern Region,Phalombe,-15.78,35.77
+2121,Chinakanaka,MWI,Southern Region,Mulanje,-15.99,35.4
+2122,Chinamwali,MWI,Southern Region,Zomba,-15.38,35.36
+2123,Chitakale,MWI,Southern Region,Mulanje,-16.01,35.49
+2124,Dyelatu,MWI,Southern Region,Chikwawa,-16.04,34.8
+2125,Kamsonga,MWI,Central Region,Ntchisi,-13.28,33.8
+2126,Limbuli,MWI,Southern Region,Mulanje,-16.07,35.71
+2127,Mangamba,MWI,Southern Region,Machinga,-14.79,35.44
+2128,Marka,MWI,Southern Region,Nsanje,-17.12,35.23
+2129,Mpita,MWI,Southern Region,Machinga,-15.19,35.47
+2130,Mulanje Boma,MWI,Southern Region,Mulanje,-16.03,35.5
+2131,Nayuchi,MWI,Southern Region,Machinga,-14.98,35.87
+2132,Nsanama,MWI,Southern Region,Machinga,-15,35.49
+2133,Nserema,MWI,Southern Region,Machinga,-14.72,35.55
+2134,Songani,MWI,Southern Region,Zomba,-15.32,35.39
+2135,Tomali,MWI,Southern Region,Chikwawa,-16.18,34.77
+2191,Mbonechela,MWI,Southern Region,Machinga,-14.89,35.48
+2192,Nkhate,MWI,Southern Region,Chikwawa,-16.15,34.96
+2193,Nsanje Boma,MWI,Southern Region,Nsanje,-16.93,35.26
+2194,Ntowe,MWI,Southern Region,Nsanje,-17.09,35.22
+2195,Nyungwe,MWI,Northern Region,Karonga,-10.29,34.11
+2223,Kamwendo,MWI,Central Region,Lilongwe,-13.82,34.02
+2224,Golomoti,MWI,Central Region,Ntcheu,-14.43,34.59
+2225,Kamuzu Road,MWI,Central Region,Salima,-13.77,34.44
+2226,Thavite,MWI,Central Region,Salima,-13.5,34.26
+2227,Euthini,MWI,Northern Region,Mzimba,-11.45,33.42
+2228,Manyamula,MWI,Northern Region,Mzimba,-11.94,33.45
+2229,Bolero,MWI,Northern Region,Rumphi,-10.98,33.74
+2230,Lirangwe,MWI,Southern Region,Blantyre,-15.53,35.02
+2231,Thekerani,MWI,Southern Region,Thyolo,-16.32,35.2
+2232,Thyolo Boma,MWI,Southern Region,Thyolo,-16.07,35.15
+2233,Mulomba,MWI,Southern Region,Zomba,-15.76,35.52
+2234,Mbela,MWI,Southern Region,Balaka,-14.91,35.06
+2235,Phalula,MWI,Southern Region,Balaka,-15.22,34.89
+2236,Ulongwe,MWI,Southern Region,Balaka,-14.85,35.17
+2421,Dzaleka,MWI,Central Region,Dowa,-13.66,33.87
+3627,Luncheza,MWI,Southern Region,Thyolo,-16.02,35.31
+3628,Makanjira,MWI,Southern Region,Mangochi,-13.71,35.04
+3629,Mtowe,MWI,Southern Region,Nsanje,-17.08,35.22
+3630,Ntakataka,MWI,Central Region,Dedza,-14.22,34.51
+3735,Vigwagwa,MWI,Northern Region,Mzuzu City,-11.44,34.01
+8485,Manjawira,MWI,Central Region,Ntcheu,-15,34.85
+8486,Mgawanyemba,MWI,Southern Region,Balaka,-15.03,35
+8487,Chadzunda,MWI,Southern Region,Blantyre,-15.91,34.95
+8488,Chikuli,MWI,Southern Region,Blantyre,-15.67,34.88
+8489,Mdeka,MWI,Southern Region,Blantyre,-15.46,34.94
+8490,Chapananga,MWI,Southern Region,Chikwawa,-15.98,34.46
+8491,Chikwawa Boma,MWI,Southern Region,Chikwawa,-16.02,34.79
+8492,Kakoma,MWI,Southern Region,Chikwawa,-16.09,34.62
+8493,Mbulumbuzi,MWI,Southern Region,Chiradzulu,-15.64,35.16
+8494,Milepa,MWI,Southern Region,Chiradzulu,-15.69,35.32
+8495,PIM,MWI,Southern Region,Chiradzulu,-15.76,35.19
+8496,Ngokwe,MWI,Southern Region,Machinga,-14.71,35.8
+8497,Chilipa,MWI,Southern Region,Mangochi,-14.7,34.98
+8498,Chimwala,MWI,Southern Region,Mangochi,-14.64,35.18
+8499,Makawa,MWI,Southern Region,Mangochi,-14.31,35.12
+8500,Ntagaluka,MWI,Southern Region,Mangochi,-14.48,35.28
+8501,Mkando,MWI,Southern Region,Mulanje,-15.92,35.36
+8502,Kunenekude,MWI,Southern Region,Mwanza,-15.46,34.49
+8503,Thambani,MWI,Southern Region,Mwanza,-15.72,34.4
+8504,Fatima,MWI,Southern Region,Nsanje,-16.42,35.17
+8505,Makhanga,MWI,Southern Region,Nsanje,-16.52,35.16
+8506,Tengani,MWI,Southern Region,Nsanje,-16.73,35.28
+8507,Mwanga,MWI,Southern Region,Phalombe,-15.65,35.53
+8508,Phaloni,MWI,Southern Region,Phalombe,-15.62,35.76
+8509,Thunga,MWI,Southern Region,Thyolo,-15.99,35.08
+8510,Namwela,MWI,Southern Region,Zomba,-15.22,35.36
+8511,Sunuzu,MWI,Southern Region,Zomba,-15.58,35.5
+8512,Govala,MWI,Southern Region,Zomba,-15.4,35.43
+8513,Miseufolo,MWI,Southern Region,Phalombe,-15.67,35.51
+8514,Mpasa,MWI,Southern Region,Phalombe,-15.76,35.66
+8515,Dolo,MWI,Southern Region,Chikwawa,-16.5,34.89
+8516,Bereu,MWI,Southern Region,Chikwawa,-16.15,34.85
+8517,Nkope,MWI,Southern Region,Mangochi,-14.2,35.04
+8518,Laundadelo,MWI,Southern Region,Mulanje,-16.04,35.53
+8519,Utale 1,MWI,Southern Region,Balaka,-15.18,35.06
+8520,Chiyendausiku,MWI,Southern Region,Balaka,-15.02,35.08
+8522,Mwanza Hospital,MWI,Southern Region,Mwanza,-15.59,34.51
+8523,Dzaone,MWI,Southern Region,Zomba,-15.53,35.3
+8524,Mimosa,MWI,Southern Region,Mulanje,-16.03,35.51
+8525,Mitondo,MWI,Southern Region,Chikwawa,-16.28,35.06
+8526,Chonde,MWI,Southern Region,Mulanje,-16,35.32
+8527,Mbenje,MWI,Southern Region,Nsanje,-16.99,35.22
+8528,Nsanje Boma,MWI,Southern Region,Nsanje,-16.92,35.27
+8529,Mpondabwino,MWI,Southern Region,Zomba City,-15.4,35.32
+8530,Chikuse,MWI,Southern Region,Mulanje,-16.11,35.62
+8583,Manjawira2,MWI,Southern Region,Balaka,-15.01,34.91
+9643,Chiponde,MWI,Southern Region,Mangochi,-14.37,35.6
+9644,Songwe,MWI,Central Region,Lilongwe City,-13.96,33.78
+9645,Dzaleka (inside Camp),MWI,Central Region,Dowa,-13.66,33.87
+10114,Nkhulambe,MWI,Southern Region,Phalombe,-15.85,35.75
+11315,Msaka,MWI,Administrative unit not available,Administrative unit not available,-14.07,34.84
+11316,Malembo,MWI,Southern Region,Mangochi,-14.23,34.81
