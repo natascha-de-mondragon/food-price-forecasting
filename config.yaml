@@ -1,0 +1,174 @@
+# ==============================================================================
+# Food Price Forecasting Pipeline — Configuration
+# ==============================================================================
+# This file drives everything. To run the pipeline for a different country,
+# change the values here. No Python code should need to change.
+#
+# HOW TO READ THIS FILE:
+# YAML uses indentation (2 spaces) to show hierarchy, colons to separate
+# key:value pairs, and hyphens for list items. Comments start with #.
+# ==============================================================================
+
+# --- Country context ----------------------------------------------------------
+country:
+  name: Malawi
+  iso3: MWI                    # ISO 3-letter country code — used in API calls
+  currency: MWK                # Local currency code
+  currency_name: Malawian Kwacha
+
+# --- Commodities of interest --------------------------------------------------
+# These are the food items we want to track and forecast.
+# Names must match the WFP HDX dataset exactly (case-sensitive).
+# Run script 01 first, then check data/raw/wfp/ to confirm available names.
+commodities:
+  primary:
+   - "Maize"
+   - "Beans"
+   - "Cowpeas"
+   - "Rice"
+   - "Pigeon peas"
+
+# --- Markets of interest ------------------------------------------------------
+# Markets to include in the analysis. "all" includes every market in the data.
+# You can also list specific market names from the dataset.
+markets:
+  selection: all               # Options: "all" or a list of market names
+  # To specify markets, comment out the line above and uncomment below:
+  # selection:
+  #   - Lilongwe
+  #   - Blantyre
+  #   - Mzuzu
+  #   - Zomba
+
+# --- Forecast configuration ---------------------------------------------------
+forecast:
+  horizon_months: 3            # How many months ahead to forecast
+  data_start_date: "2014-01-01"        # Exclude data before this date
+  # Why 2014? The Kwacha was sharply devalued in 2012-2013, creating a structural
+  # break. Pre-2014 data reflects a different price regime. Data quality is also
+  # substantially better from 2014 onwards.
+  train_test_split_date: "2022-01-01"  # Data before this = train, after = test
+  min_history_months: 24       # Minimum months of history required to model a series
+  confidence_intervals:        # Width of prediction intervals to output
+    - 80
+    - 95
+
+# --- MEB (Minimum Expenditure Basket) threshold --------------------------------
+# The MEB is the estimated cost for a household to meet basic food needs.
+# Prices above this threshold signal food insecurity risk.
+# This value is the total MEB in MWK per month for a reference household.
+# Source: Update this from the latest MVAC/WFP assessment.
+meb:
+  value_mwk: 45000             # PLACEHOLDER — update with current MVAC estimate
+  reference_household_size: 5  # Persons (standard Malawi household reference)
+  note: "Placeholder value. Verify against latest MVAC Malawi assessment before use."
+
+# --- Data sources -------------------------------------------------------------
+data_sources:
+  wfp_hdx:
+    # WFP publishes food price data on the Humanitarian Data Exchange (HDX).
+    # The dataset ID is stable; the resource URL may change with updates.
+    dataset_id: "wfp-food-prices-for-malawi"
+    hdx_base_url: "https://data.humdata.org/api/3"
+    # Direct CSV fallback URL (used if API is unavailable):
+    direct_csv_url: "https://data.humdata.org/dataset/wfp-food-prices-for-malawi/resource/3ebb85b5-3e7b-4fca-93b1-60e1c0f63b4a/download/wfp_food_prices_mwi.csv"
+
+  chirps:
+    # Climate Hazards Group InfraRed Precipitation with Station data.
+    # Monthly rainfall estimates at ~5km resolution.
+    base_url: "https://data.chc.ucsb.edu/products/CHIRPS-2.0/africa_monthly/tifs/"
+    lag_months: 3              # Rainfall affects prices with ~3 month lag (crop cycle)
+
+  acled:
+    # Armed Conflict Location and Event Data — tracks conflict events.
+    # Requires a free API key: https://acleddata.com/register/
+    base_url: "https://api.acleddata.com/acled/read"
+    api_key_env: "ACLED_API_KEY"   # Store your key in an environment variable
+    lag_months: 1              # Conflict affects prices more immediately
+
+  exchange_rate:
+    # USD/MWK rates — used as FEATURES (predictors), not for unit conversion.
+    # Kwacha depreciation raises import costs (fuel, rice, fertiliser) and
+    # predicts food price increases.
+    #
+    # We use TWO exchange rate signals:
+    #   1. Official rate: recoverable from WFP data itself as price/usdprice.
+    #      Cross-validate against World Bank PA.NUS.FCRF (official period average).
+    #      Note: PA.NUS.ATLS (Atlas method) smooths over 3 years — wrong for monthly work.
+    #   2. Parallel premium: WFP tracks "Exchange rate (unofficial)" as a commodity
+    #      in Lilongwe. In 2024-2026 this was ~3500-4500 MWK/USD vs ~1733 official —
+    #      a 2x premium. This is a food security signal in its own right.
+    #      Feature: parallel_premium = (unofficial_rate / official_rate) - 1
+    #
+    world_bank_indicator: "PA.NUS.FCRF"   # Official exchange rate, LCU per USD, period avg
+    implied_from_wfp: true                # Derive monthly official rate from price/usdprice
+    parallel_rate_commodity: "Exchange rate (unofficial)"  # In WFP dataset, Lilongwe
+
+  cpi:
+    # Malawi Consumer Price Index — used to convert nominal MWK → real MWK.
+    # WHY CPI AND NOT GDP DEFLATOR:
+    #   GDP deflator = nominal GDP / real GDP = covers all goods in the economy.
+    #   CPI = consumer basket = covers what households actually buy.
+    #   For food prices, CPI is correct. (The reference pipeline used GDP deflators
+    #   because it was working with financial flows relative to GDP — different question.)
+    # ANNUAL VS MONTHLY:
+    #   World Bank FP.CPI.TOTL is annual. Our price data is monthly.
+    #   We linearly interpolate annual CPI to monthly. This is an approximation —
+    #   we document it and check whether monthly IMF IFS CPI is available as an upgrade.
+    source: "world_bank"
+    indicator: "FP.CPI.TOTL"   # CPI, 2010=100 base (World Bank standard)
+    base_year: 2020             # We re-base to 2020=100 for interpretability
+    interpolation: "linear"     # How to go from annual to monthly
+    # How deflation works: real_price = nominal_price / (CPI_rebased / 100)
+    # A price of 5000 MWK in 2024 with rebased CPI=300 (2020=100) means
+    # real_price = 5000 / 3.0 = 1667 MWK in 2020 real terms.
+
+# --- Modelling configuration --------------------------------------------------
+modelling:
+  # PRIMARY UNIT OF ANALYSIS: real MWK (inflation-adjusted local currency)
+  # WHY: The MEB threshold and cash transfers are denominated in MWK. Practitioners
+  # ask "will prices exceed X MWK?" not "will prices exceed $Y?". Inflation
+  # adjustment keeps the threshold meaningful across the 2014-present training window.
+  # Without it, a model trained on 2014 prices would treat a 2024 price as a spike
+  # even if it is normal in real terms.
+  price_unit: "real_mwk"       # Options: real_mwk | nominal_mwk | usd
+
+  # Note on USD: include exchange rate (USD/MWK) as a FEATURE, not as the target.
+  # Kwacha depreciation raises import costs (fuel, rice, fertiliser) and is a
+  # legitimate predictor of food price increases.
+
+  baseline:                    # Simple reference models — always run these first
+    naive: true                # Last observed value (random walk)
+    seasonal_naive: true       # Same month last year
+    moving_average:
+      windows: [3, 6, 12]      # Rolling window sizes in months
+
+  ml:
+    primary: "random_forest"   # Main ML model
+    # Why Random Forest first?
+    # - Handles non-linear relationships and interactions between features
+    # - Robust to outliers (relevant for conflict/crisis spikes)
+    # - Provides feature importance natively
+    # - Less prone to overfitting than gradient boosting on small samples
+    random_forest:
+      n_estimators: 200
+      max_depth: 10
+      min_samples_leaf: 5      # Prevents overfitting on small price series
+      random_state: 42
+
+  evaluation:
+    metrics:
+      - MAE                    # Mean Absolute Error — easy to interpret (in real MWK)
+      - RMSE                   # Root Mean Square Error — penalises large errors more
+      - MAPE                   # Mean Absolute Percentage Error — scale-independent
+      - coverage_80            # % of actuals falling within 80% interval
+      - coverage_95            # % of actuals falling within 95% interval
+    # Coverage metrics are the calibration check:
+    # If coverage_80 ≈ 0.80 and coverage_95 ≈ 0.95, the model is well-calibrated.
+    # If coverage is lower than stated, intervals are overconfident (dangerous).
+
+# --- Pipeline behaviour -------------------------------------------------------
+pipeline:
+  log_level: INFO              # Options: DEBUG, INFO, WARNING, ERROR
+  overwrite_raw: false         # Never overwrite downloaded raw data
+  random_seed: 42

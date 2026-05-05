@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Data — raw data is committed only if small enough; processed data is not
+# Uncomment the line below if raw files are too large for git:
+# data/raw/
+
+# Always exclude processed outputs — they are reproducible from raw data
+data/processed/
+outputs/
+
+# Logs — informational only, no need to version
+logs/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Environment variables (never commit API keys)
+.env
+*.env
